@@ -1,0 +1,39 @@
+[
+	{
+		"name": "etymology_assignments",
+		"columns": [
+			{
+				"name": "eta_from",
+				"comment": "Source page ID",
+				"type": "integer",
+				"options": { "notnull": true, "unsigned": true }
+			},
+			{
+				"name": "eta_to",
+				"comment": "Target DB key in the Einordnung namespace",
+				"type": "binary",
+				"options": { "notnull": true, "length": 255 }
+			},
+			{
+				"name": "eta_sortkey_prefix",
+				"comment": "Effective explicit or default sort key before collation",
+				"type": "binary",
+				"options": { "notnull": true, "length": 255 }
+			},
+			{
+				"name": "eta_sortkey",
+				"comment": "Lowercase hexadecimal encoding of the binary category collation key",
+				"type": "binary",
+				"options": { "notnull": true, "length": 460 }
+			}
+		],
+		"indexes": [
+			{
+				"name": "eta_to_sortkey_from",
+				"columns": [ "eta_to", "eta_sortkey", "eta_from" ],
+				"unique": false
+			}
+		],
+		"pk": [ "eta_from", "eta_to" ]
+	}
+]

@@ -1,0 +1,6 @@
+Ein prüfbarer Satz.
+
+[[Kategorie:Gleichnamig|K-Sortierung]]
+[[Einordnung:Gleichnamig|E-Sortierung]]
+[[:Einordnung:Gleichnamig|Sichtbarer Link zur Einordnung]]
+{{EtymologyProbe|Aus Vorlage|V-Sortierung}}

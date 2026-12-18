@@ -1,0 +1,175 @@
+{
+	"name": "Class",
+	"version": "0.2.0-beta",
+	"description": "Independent page classes alongside MediaWiki categories, with class trees and category hierarchy views",
+	"type": "parserhook",
+	"requires": {
+		"MediaWiki": ">= 1.47.0"
+	},
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\Class\\": "includes/"
+	},
+	"MessagesDirs": {
+		"Class": [
+			"i18n"
+		]
+	},
+	"config": {
+		"ClassNamespace": {
+			"value": 7490
+		},
+		"ClassNamespaceName": {
+			"value": ""
+		},
+		"ClassAssignmentsLabel": {
+			"value": ""
+		},
+		"ClassShowAssignments": {
+			"value": true
+		},
+		"ClassNamespaceTalkName": {
+			"value": ""
+		},
+		"ClassParentAssignmentsLabel": {
+			"value": ""
+		},
+		"ClassChildAssignmentsLabel": {
+			"value": ""
+		},
+		"ClassShowHierarchy": {
+			"value": true
+		},
+		"ClassShowCategoryHierarchy": {
+			"value": true
+		},
+		"ClassShowMemberTree": {
+			"value": true
+		}
+	},
+	"Hooks": {
+		"CanonicalNamespaces": "MediaWiki\\Extension\\Class\\Hooks::onCanonicalNamespaces",
+		"LanguageGetNamespaces": "MediaWiki\\Extension\\Class\\Hooks::onLanguageGetNamespaces",
+		"MakeGlobalVariablesScript": "MediaWiki\\Extension\\Class\\Hooks::onMakeGlobalVariablesScript",
+		"InternalParseBeforeLinks": "MediaWiki\\Extension\\Class\\Hooks::onInternalParseBeforeLinks",
+		"ArticleFromTitle": "MediaWiki\\Extension\\Class\\Hooks::onArticleFromTitle",
+		"LoadExtensionSchemaUpdates": "MediaWiki\\Extension\\Class\\AssignmentStore::onLoadExtensionSchemaUpdates",
+		"RevisionDataUpdates": "MediaWiki\\Extension\\Class\\AssignmentStore::onRevisionDataUpdates",
+		"LinksUpdate": "MediaWiki\\Extension\\Class\\AssignmentStore::onLinksUpdate",
+		"PageDeleteComplete": "MediaWiki\\Extension\\Class\\AssignmentStore::onPageDeleteComplete",
+		"OutputPageParserOutput": "MediaWiki\\Extension\\Class\\AssignmentDisplay::onOutputPageParserOutput",
+		"ApiParseMakeOutputPage": "MediaWiki\\Extension\\Class\\AssignmentDisplay::onApiParseMakeOutputPage",
+		"SkinAfterContent": "MediaWiki\\Extension\\Class\\AssignmentDisplay::onSkinAfterContent",
+		"AfterFinalPageOutput": "MediaWiki\\Extension\\Class\\AssignmentDisplay::onAfterFinalPageOutput",
+		"BeforePageDisplay": "MediaWiki\\Extension\\Class\\CategoryHierarchyDisplay::onBeforePageDisplay"
+	},
+	"ParsoidModules": [
+		{
+			"name": "Class",
+			"domProcessors": [
+				"MediaWiki\\Extension\\Class\\ParsoidLinks"
+			]
+		}
+	],
+	"ResourceModules": {
+		"ext.class.visualEditor": {
+			"scripts": [
+				"modules/ve.dm.ClassMetaItem.js",
+				"modules/ve.assignmentDisplay.js",
+				"modules/ve.ui.ClassAssignmentsPage.js"
+			],
+			"dependencies": [
+				"ext.visualEditor.mwmeta",
+				"mediawiki.widgets",
+				"ext.class.hierarchy"
+			],
+			"messages": [
+				"class-ve-add-title",
+				"class-ve-add",
+				"class-ve-remove",
+				"class-ve-sort-key",
+				"class-ve-invalid-sort-key",
+				"class-ve-inherited",
+				"class-ve-invalid-title",
+				"class-ve-duplicate-title"
+			]
+		},
+		"ext.class.hierarchy": {
+			"scripts": [
+				"modules/ext.class.hierarchy.js"
+			],
+			"dependencies": [
+				"mediawiki.api",
+				"ext.class.hierarchy.styles",
+				"mediawiki.Title"
+			],
+			"messages": [
+				"class-hierarchy-expand-symbol",
+				"class-hierarchy-collapse-symbol",
+				"class-hierarchy-open",
+				"class-hierarchy-close",
+				"class-hierarchy-loading",
+				"class-hierarchy-error",
+				"class-hierarchy-retry",
+				"class-hierarchy-empty-index",
+				"class-category-hierarchy-open",
+				"class-category-hierarchy-close",
+				"class-category-hierarchy-empty-index"
+			]
+		},
+		"ext.class.hierarchy.styles": {
+			"styles": [
+				"modules/ext.class.hierarchy.css"
+			]
+		},
+		"ext.class.tree": {
+			"scripts": [
+				"modules/ext.class.tree.js"
+			],
+			"dependencies": [
+				"mediawiki.api",
+				"ext.class.tree.styles"
+			],
+			"messages": [
+				"class-hierarchy-expand-symbol",
+				"class-hierarchy-collapse-symbol",
+				"class-hierarchy-cycle",
+				"class-hierarchy-loading",
+				"class-hierarchy-error",
+				"class-hierarchy-retry",
+				"class-tree-open",
+				"class-tree-close",
+				"class-tree-empty",
+				"class-tree-depth",
+				"class-node-supplement-error"
+			]
+		},
+		"ext.class.tree.styles": {
+			"styles": [
+				"modules/ext.class.tree.less"
+			]
+		}
+	},
+	"ResourceFileModulePaths": {
+		"localBasePath": "",
+		"remoteExtPath": "Class"
+	},
+	"attributes": {
+		"VisualEditor": {
+			"PluginModules": [
+				"ext.class.visualEditor"
+			]
+		}
+	},
+	"manifest_version": 2,
+	"author": [
+		"[https://aufeinwort.info/ Klaus Feldmann / AufEinWort] (Softwaredesign)",
+		"[https://chatgpt.com/ ChatGPT] / Sophos (Programmierung)"
+	],
+	"APIModules": {
+		"classassignments": "MediaWiki\\Extension\\Class\\ApiClassAssignments",
+		"classhierarchy": "MediaWiki\\Extension\\Class\\ApiClassHierarchy",
+		"classmembers": "MediaWiki\\Extension\\Class\\ApiClassMembers"
+	},
+	"url": "https://github.com/Klaus-Feldmann/Class",
+	"license-name": "GPL-2.0-or-later"
+}

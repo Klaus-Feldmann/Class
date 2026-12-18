@@ -1,0 +1,54 @@
+/* Hierarchy blocks only; do not override native category or collapsible styles. */
+#etymology-catlinks [hidden],
+#catlinks .class-hierarchy-panel[hidden] {
+	display: none;
+}
+
+#etymology-catlinks .class-hierarchy-toggle,
+#catlinks .class-hierarchy-toggle {
+	float: none;
+	appearance: none;
+	background: none;
+	border: 0;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+	padding: 0 0.3em;
+}
+
+#etymology-catlinks .class-hierarchy-panel,
+#catlinks .class-hierarchy-panel {
+	margin-block-start: 0.25em;
+}
+
+#etymology-catlinks .class-hierarchy-list,
+#catlinks .class-hierarchy-list {
+	display: block;
+	list-style: disc;
+	margin: 0;
+	padding-inline-start: 1.5em;
+}
+
+#etymology-catlinks .class-hierarchy-list > li,
+#catlinks .class-hierarchy-list > li {
+	display: list-item;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	line-height: inherit;
+}
+
+/* Mark each nesting level, without adding a guide beside the root. */
+#etymology-catlinks .class-hierarchy-list .class-hierarchy-list,
+#catlinks .class-hierarchy-list .class-hierarchy-list {
+	border-inline-start: 1px solid var( --border-color-base, currentColor );
+	margin-inline-start: 0.4em;
+	padding-inline-start: 1.1em;
+}
+
+/* Replace only the visual presentation while expanded. Native category markup stays intact. */
+#catlinks.class-category-hierarchy-open #mw-normal-catlinks > ul,
+#catlinks.class-category-hierarchy-open #mw-hidden-catlinks > ul:not(.class-hierarchy-list),
+#catlinks.class-category-hierarchy-open #mw-hidden-catlinks:not(.class-category-hierarchy-host) {
+	display: none;
+}
