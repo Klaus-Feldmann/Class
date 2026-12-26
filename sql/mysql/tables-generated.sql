@@ -2,11 +2,11 @@
 -- Source: sql/tables.json
 -- Do not modify this file directly.
 -- See https://www.mediawiki.org/wiki/Manual:Schema_changes
-CREATE TABLE /*_*/etymology_assignments (
-  eta_from INT UNSIGNED NOT NULL,
-  eta_to VARBINARY(255) NOT NULL,
-  eta_sortkey_prefix VARBINARY(255) NOT NULL,
-  eta_sortkey VARBINARY(460) NOT NULL,
-  INDEX eta_to_sortkey_from (eta_to, eta_sortkey, eta_from),
-  PRIMARY KEY(eta_from, eta_to)
+CREATE TABLE /*_*/class_assignments (
+  cla_from INT UNSIGNED NOT NULL,
+  cla_to VARBINARY(255) NOT NULL,
+  cla_sortkey_prefix VARBINARY(255) NOT NULL,
+  cla_sortkey VARBINARY(460) NOT NULL,
+  INDEX cla_to_sortkey_from (cla_to, cla_sortkey, cla_from),
+  PRIMARY KEY(cla_from, cla_to)
 ) /*$wgDBTableOptions*/;

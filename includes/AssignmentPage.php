@@ -47,7 +47,7 @@ final class AssignmentPage extends Article {
 			!$request->getInt( 'oldid' ) && $request->getVal( 'diff' ) === null;
 		$params = [];
 		foreach ( array_keys( $groups ) as $group ) {
-			$key = "etymology-$group";
+			$key = "class-$group";
 			$cursor = $request->getInt( $key );
 			if ( $cursor ) {
 				$params[$key] = $cursor;
@@ -62,7 +62,7 @@ final class AssignmentPage extends Article {
 
 		$html = '';
 		foreach ( $groups as $group => [ $heading, $memberNamespace ] ) {
-			$key = "etymology-$group";
+			$key = "class-$group";
 			$page = $members->getMembers( $title->getDBkey(), $memberNamespace, $params[$key] ?? 0 );
 			if ( $page['titles'] ) {
 				$html .= $this->renderList(
@@ -74,19 +74,18 @@ final class AssignmentPage extends Article {
 			}
 		}
 		if ( $html !== '' ) {
-			$output->addModuleStyles( 'mediawiki.action.styles' );
+			$output->addModuleStyles( 'ext.class.tree.styles' );
 			if ( $tree ) {
 				$output->addModules( 'ext.class.tree' );
-				$output->addModuleStyles( 'ext.class.tree.styles' );
 			}
-			$output->addHTML( Html::rawElement( 'div', [ 'id' => 'etymology-members',
+			$output->addHTML( Html::rawElement( 'div', [ 'id' => 'class-members',
 				'data-class-root-id' => $title->getArticleID() ], $html ) );
 		}
 	}
 
 	private function renderList( string $group, string $heading, string $items, string $navigation = '' ): string {
 		return Html::rawElement(
-			'section', [ 'id' => "etymology-$group", 'class' => 'etymology-member-group' ],
+			'section', [ 'id' => "class-$group", 'class' => 'class-member-group' ],
 			Html::element( 'h2', [], $this->headingText( $heading ) ) . $items . $navigation
 		);
 	}

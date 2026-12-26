@@ -1,4 +1,4 @@
-# Class read APIs (0.2.0-alpha.10)
+# Class read APIs (0.3.0-alpha.1)
 
 All requests use the caller's MediaWiki authority, return private non-cacheable responses, and read the stored assignment index. No parsing or write operation is triggered. A missing target has pageId 0. They work with any configured Class namespace name.
 

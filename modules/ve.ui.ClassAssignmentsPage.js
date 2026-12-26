@@ -3,7 +3,7 @@
 
 	const itemType = 'mwClassAssignment';
 	const { namespaceId: assignmentNamespace, namespaceName, label } = mw.config.get( 'wgClassAssignments' );
-	const markerSelector = 'meta[property="mw:PageProp/EtymologyAssignment"]';
+	const markerSelector = 'meta[property="mw:PageProp/ClassAssignment"]';
 
 	function titleFromHref( href ) {
 		if ( !href ) {
@@ -16,7 +16,7 @@
 		const titles = new Map();
 		for ( const marker of doc.querySelectorAll( markerSelector ) ) {
 			if ( marker.closest( '[about^="#mwt"], [typeof~="mw:Transclusion"], [typeof~="mw:Param"]' ) ) {
-				const title = titleFromHref( marker.getAttribute( 'data-etymology-href' ) );
+				const title = titleFromHref( marker.getAttribute( 'data-class-href' ) );
 				if ( title ) {
 					titles.set( title.getPrefixedDb(), title );
 				}

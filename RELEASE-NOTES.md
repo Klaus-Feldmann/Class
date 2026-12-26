@@ -1,13 +1,16 @@
-# Class 0.2.0-beta
+# Class 0.3.0
 
-First public beta of the independent classification extension for MediaWiki 1.47.
+Regular release for MediaWiki 1.47+, consolidating the tested 0.3.0-alpha.3 implementation.
 
-- Category-like assignments in a separate configurable namespace, with class pages and direct member counts.
-- Built-in class tree and independent ancestor hierarchy views for classes and native categories.
-- Core Codex triangles, collapsed branches by default, disabled grey triangles for empty class nodes.
-- Structured API for membership and hierarchy reads; optional SWS node supplements and UAI read tools.
-- No dependency on CategoryTree, SWS, UAI or VisualEditor.
+- Independent namespace and membership index; native categories remain independent.
+- Migration from the previous public 0.2.0-beta to class_assignments verifies counts and each row before retiring the legacy table.
+- Native Wantedclasses and Unusedclasses maintenance reports.
+- Class-specific DOM/CSS and VisualEditor metadata; optional SWS integration recognizes generated assignments in either load order (SWS 1.0.1+); optional UAI read tools.
+- Direct public upgrade, repeat updater, first installation and reports tested on isolated MariaDB 13.1.2. Earlier SQLite migration and live AufEinWort acceptance documented separately.
 
-Tested on MediaWiki 1.47.0 locally and in the AufEinWort production installation. See README for installation and known limitations. No migration from alpha.10.
+**Read the [upgrade guide](UPDATE-0.3.0.md) ([Deutsch](UPDATE-0.3.0.de.md)) before replacing an existing installation.**
 
-Released under GPL-2.0-or-later.
+## Previous public release 0.2.0-beta
+First public beta; independent class namespace, member tree and read API. Historical details: [development history](DEVELOPMENT-HISTORY.md).
+
+GPL-2.0-or-later.

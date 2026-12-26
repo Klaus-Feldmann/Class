@@ -1,6 +1,6 @@
 ( function () {
 	'use strict';
-	const root = document.getElementById( 'etymology-members' );
+	const root = document.getElementById( 'class-members' );
 	if ( !root ) {
 		return;
 	}

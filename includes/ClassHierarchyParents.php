@@ -19,21 +19,21 @@ final class ClassHierarchyParents implements HierarchyParentProvider {
 			return;
 		}
 		$rows = $this->db->newSelectQueryBuilder()
-			->select( [ 'eta_from', 'eta_to', 'target_id' => 'target_page.page_id' ] )
+			->select( [ 'cla_from', 'cla_to', 'target_id' => 'target_page.page_id' ] )
 			->from( AssignmentStore::TABLE )
 			->leftJoin( 'page', 'target_page', [
-				'target_page.page_title = eta_to',
+				'target_page.page_title = cla_to',
 				'target_page.page_namespace' => $this->namespace,
 			] )
-			->where( [ 'eta_from' => $pageIds ] )
-			->orderBy( [ 'eta_from', 'eta_to' ] )
+			->where( [ 'cla_from' => $pageIds ] )
+			->orderBy( [ 'cla_from', 'cla_to' ] )
 			->limit( $limit )
 			->caller( __METHOD__ )
 			->fetchResultSet();
 		foreach ( $rows as $row ) {
 			yield [
-				'from' => (int)$row->eta_from,
-				'title' => Title::makeTitle( $this->namespace, $row->eta_to ),
+				'from' => (int)$row->cla_from,
+				'title' => Title::makeTitle( $this->namespace, $row->cla_to ),
 				'id' => (int)$row->target_id,
 			];
 		}

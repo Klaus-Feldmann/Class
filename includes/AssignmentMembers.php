@@ -26,10 +26,10 @@ final class AssignmentMembers {
 	/** @return list<Title> */
 	public function getParents( int $pageId ): array {
 		$targets = $this->db->newSelectQueryBuilder()
-			->select( 'eta_to' )
+			->select( 'cla_to' )
 			->from( AssignmentStore::TABLE )
-			->where( [ 'eta_from' => $pageId ] )
-			->orderBy( 'eta_to' )
+			->where( [ 'cla_from' => $pageId ] )
+			->orderBy( 'cla_to' )
 			->caller( __METHOD__ )
 			->fetchFieldValues();
 
@@ -53,9 +53,9 @@ final class AssignmentMembers {
 	 * @return array{titles: list<Title>, letters: list<string>, previous: int, next: int}
 	 */
 	public function getMembers( string $target, ?int $namespace, int $cursor ): array {
-		$sort = $this->nativeCategory ? 'cl_sortkey' : 'eta_sortkey';
-		$from = $this->nativeCategory ? 'cl_from' : 'eta_from';
-		$prefix = $this->nativeCategory ? 'cl_sortkey_prefix' : 'eta_sortkey_prefix';
+		$sort = $this->nativeCategory ? 'cl_sortkey' : 'cla_sortkey';
+		$from = $this->nativeCategory ? 'cl_from' : 'cla_from';
+		$prefix = $this->nativeCategory ? 'cl_sortkey_prefix' : 'cla_sortkey_prefix';
 		$query = $this->memberQuery( [ $target ] )
 			->select( [ 'sort_key' => $sort, 'sort_prefix' => $prefix ] );
 
@@ -111,10 +111,10 @@ final class AssignmentMembers {
 				->join( 'page', null, 'page_id = cl_from' )
 				->where( [ 'lt_namespace' => NS_CATEGORY, 'lt_title' => $targets ] );
 		}
-		return $query->select( [ 'target' => 'eta_to' ] )
+		return $query->select( [ 'target' => 'cla_to' ] )
 			->from( AssignmentStore::TABLE )
-			->join( 'page', null, 'page_id = eta_from' )
-			->where( [ 'eta_to' => $targets ] );
+			->join( 'page', null, 'page_id = cla_from' )
+			->where( [ 'cla_to' => $targets ] );
 	}
 
 	/**
@@ -152,7 +152,7 @@ final class AssignmentMembers {
 	/** @return list<array{title:Title,prefix:string}> */
 	private function readMembers( SelectQueryBuilder $query, ?array $boundary, bool $backwards ): array {
 		$limit = self::PAGE_SIZE + 1;
-		$query->orderBy( [ $this->nativeCategory ? 'cl_sortkey' : 'eta_sortkey', 'page_id' ], $backwards ? 'DESC' : 'ASC' );
+		$query->orderBy( [ $this->nativeCategory ? 'cl_sortkey' : 'cla_sortkey', 'page_id' ], $backwards ? 'DESC' : 'ASC' );
 		$query->limit( $limit );
 		$titles = [];
 		do {
@@ -176,6 +176,6 @@ final class AssignmentMembers {
 	}
 
 	private function rowKey( stdClass $row ): array {
-		return [ ( $this->nativeCategory ? 'cl_sortkey' : 'eta_sortkey' ) => $row->sort_key, 'page_id' => (int)$row->page_id ];
+		return [ ( $this->nativeCategory ? 'cl_sortkey' : 'cla_sortkey' ) => $row->sort_key, 'page_id' => (int)$row->page_id ];
 	}
 }

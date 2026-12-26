@@ -48,17 +48,17 @@ final class InspectAssignments extends Maintenance {
 		if ( $this->hasOption( 'stored' ) ) {
 			$db = $this->getServiceContainer()->getConnectionProvider()->getPrimaryDatabase();
 			$rows = $db->newSelectQueryBuilder()
-				->select( [ 'eta_to', 'eta_sortkey_prefix', 'eta_sortkey' ] )
+				->select( [ 'cla_to', 'cla_sortkey_prefix', 'cla_sortkey' ] )
 				->from( AssignmentStore::TABLE )
-				->where( [ 'eta_from' => $revision->getPageId() ] )
-				->orderBy( [ 'eta_sortkey', 'eta_to' ] )
+				->where( [ 'cla_from' => $revision->getPageId() ] )
+				->orderBy( [ 'cla_sortkey', 'cla_to' ] )
 				->caller( __METHOD__ )
 				->fetchResultSet();
 			$stored = [];
 			foreach ( $rows as $row ) {
-				$stored[$row->eta_to] = [
-					'sortKeyPrefix' => $row->eta_sortkey_prefix,
-					'sortKeyHex' => $row->eta_sortkey,
+				$stored[$row->cla_to] = [
+					'sortKeyPrefix' => $row->cla_sortkey_prefix,
+					'sortKeyHex' => $row->cla_sortkey,
 				];
 			}
 			$results['stored'] = (object)$stored;

@@ -43,5 +43,9 @@
 	"class-count-abbr-page": "S",
 	"class-count-abbr-file": "D",
 	"class-count-empty": "leer",
-	"class-count-tooltip": "$1: $2, Seiten: $3, Dateien: $4"
+	"class-count-tooltip": "$1: $2, Seiten: $3, Dateien: $4",
+	"wantedclasses": "Gewünschte Einordnungen",
+	"unusedclasses": "Verwaiste Einordnungen",
+	"class-wantedclasses-intro": "Einordnungen, denen vorhandene Seiten zugeordnet sind, für die jedoch keine Einordnungsseite existiert.",
+	"class-unusedclasses-intro": "Vorhandene Einordnungsseiten ohne Einträge. Weiterleitungen werden nicht aufgeführt."
 }

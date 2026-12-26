@@ -6,7 +6,6 @@ namespace MediaWiki\Extension\Class;
 
 use LogicException;
 use MediaWiki\MainConfigNames;
-use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Page\Article;
@@ -14,17 +13,14 @@ use MediaWiki\Parser\Parser;
 use MediaWiki\Title\Title;
 
 final class Hooks {
-	// Keep the persistent parser-cache key; old ParserOutput and queued jobs remain readable.
-	public const DATA_KEY = 'etymology:assignments';
+	// Every current parse publishes this key, even with no assignments.
+	public const DATA_KEY = 'class:assignments';
 
 	public static function namespaceId(): int {
 		return MediaWikiServices::getInstance()->getMainConfig()->get( 'ClassNamespace' );
 	}
 
 	public static function onCanonicalNamespaces( array &$namespaces ): void {
-		if ( ExtensionRegistry::getInstance()->isLoaded( 'Etymology' ) ) {
-			throw new LogicException( 'Load either Class or Etymology, not both.' );
-		}
 		$id = self::namespaceId();
 		if ( $id < 100 || $id % 2 !== 0 || isset( $namespaces[$id] ) || isset( $namespaces[$id + 1] ) ) {
 			throw new LogicException( 'Class requires two unused namespace IDs starting at an even ID.' );
@@ -152,8 +148,6 @@ final class Hooks {
 			},
 			$text
 		) ?? $text;
-		if ( $assignments ) {
-			$output->setExtensionData( self::DATA_KEY, $assignments );
-		}
+		$output->setExtensionData( self::DATA_KEY, $assignments );
 	}
 }

@@ -15,9 +15,10 @@ use MediaWiki\Revision\RenderedRevision;
 use MediaWiki\Title\Title;
 use WeakMap;
 use Wikimedia\Rdbms\IDatabase;
+use Wikimedia\Rdbms\IDBAccessObject;
 
 final class AssignmentStore {
-	public const TABLE = 'etymology_assignments';
+	public const TABLE = 'class_assignments';
 
 	/** @var WeakMap<LinksUpdate,int>|null */
 	private static ?WeakMap $revisionIds = null;
@@ -25,6 +26,7 @@ final class AssignmentStore {
 	public static function onLoadExtensionSchemaUpdates( DatabaseUpdater $updater ): void {
 		$type = $updater->getDB()->getType();
 		$updater->addExtensionTable( self::TABLE, __DIR__ . "/../sql/$type/tables-generated.sql" );
+		$updater->addExtensionUpdate( [ ClassSchemaMigration::class . '::migrate' ] );
 	}
 
 	public static function onRevisionDataUpdates(
@@ -45,7 +47,14 @@ final class AssignmentStore {
 		$source = $update->getTitle();
 		$output = $update->getParserOutput();
 		$revisionId = self::$revisionIds[$update] ?? $output->getCacheRevisionId();
-		$assignments = $output->getExtensionData( Hooks::DATA_KEY ) ?? [];
+		$assignments = $output->getExtensionData( Hooks::DATA_KEY );
+		// In particular, never clear migrated rows based on pre-upgrade cached parser data.
+		if ( !is_array( $assignments ) ) {
+			if ( $source->getContentModel( IDBAccessObject::READ_LATEST ) === CONTENT_MODEL_WIKITEXT ) {
+				return;
+			}
+			$assignments = [];
+		}
 		$batchSize = $services->getMainConfig()->get( MainConfigNames::UpdateRowsPerQuery );
 		$prefixes = [];
 		$inputs = [];
@@ -69,12 +78,12 @@ final class AssignmentStore {
 			$collation = $services->getCollationFactory()->getCategoryCollation();
 			foreach ( $collation->getSortKeys( $inputs ) as $target => $sortKey ) {
 				$rows[$target] = [
-					'eta_from' => $from,
-					'eta_to' => (string)$target,
-					'eta_sortkey_prefix' => $prefixes[$target],
+					'cla_from' => $from,
+					'cla_to' => (string)$target,
+					'cla_sortkey_prefix' => $prefixes[$target],
 					// Hex preserves byte order and also works on databases that store
 					// MediaWiki's binary schema type as text.
-					'eta_sortkey' => bin2hex( substr( $sortKey, 0, 230 ) ),
+					'cla_sortkey' => bin2hex( substr( $sortKey, 0, 230 ) ),
 				];
 			}
 		}
@@ -106,17 +115,17 @@ final class AssignmentStore {
 	private static function updateRows( IDatabase $dbw, int $from, array $rows, int $batchSize ): void {
 		$remove = [];
 		$current = $dbw->newSelectQueryBuilder()
-			->select( [ 'eta_to', 'eta_sortkey_prefix', 'eta_sortkey' ] )
+			->select( [ 'cla_to', 'cla_sortkey_prefix', 'cla_sortkey' ] )
 			->from( self::TABLE )
-			->where( [ 'eta_from' => $from ] )
+			->where( [ 'cla_from' => $from ] )
 			->forUpdate()
 			->caller( __METHOD__ )
 			->fetchResultSet();
 		foreach ( $current as $row ) {
-			$target = $row->eta_to;
+			$target = $row->cla_to;
 			if ( isset( $rows[$target] ) &&
-				$rows[$target]['eta_sortkey_prefix'] === $row->eta_sortkey_prefix &&
-				$rows[$target]['eta_sortkey'] === $row->eta_sortkey
+				$rows[$target]['cla_sortkey_prefix'] === $row->cla_sortkey_prefix &&
+				$rows[$target]['cla_sortkey'] === $row->cla_sortkey
 			) {
 				unset( $rows[$target] );
 			} else {
@@ -126,7 +135,7 @@ final class AssignmentStore {
 		foreach ( array_chunk( $remove, $batchSize ) as $targets ) {
 			$dbw->newDeleteQueryBuilder()
 				->deleteFrom( self::TABLE )
-				->where( [ 'eta_from' => $from, 'eta_to' => $targets ] )
+				->where( [ 'cla_from' => $from, 'cla_to' => $targets ] )
 				->caller( __METHOD__ )
 				->execute();
 		}
@@ -145,7 +154,7 @@ final class AssignmentStore {
 		MediaWikiServices::getInstance()->getConnectionProvider()->getPrimaryDatabase()
 			->newDeleteQueryBuilder()
 			->deleteFrom( self::TABLE )
-			->where( [ 'eta_from' => $pageId ] )
+			->where( [ 'cla_from' => $pageId ] )
 			->caller( __METHOD__ )
 			->execute();
 	}

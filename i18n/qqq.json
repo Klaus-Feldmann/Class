@@ -43,5 +43,9 @@
 	"class-count-abbr-page": "Abbreviation for direct ordinary page count.",
 	"class-count-abbr-file": "Abbreviation for direct file count.",
 	"class-count-empty": "Displayed for a class with no readable direct members.",
-	"class-count-tooltip": "Tooltip explaining member counts. $1 is the configured plural class label, $2 is the number of direct subclasses, $3 pages, $4 files."
+	"class-count-tooltip": "Tooltip explaining member counts. $1 is the configured plural class label, $2 is the number of direct subclasses, $3 pages, $4 files.",
+	"wantedclasses": "Title of the special page listing missing class pages with at least one existing member.",
+	"unusedclasses": "Title of the special page listing existing non-redirect class pages with no members.",
+	"class-wantedclasses-intro": "Introduction on Special:Wantedclasses.",
+	"class-unusedclasses-intro": "Introduction on Special:Unusedclasses."
 }

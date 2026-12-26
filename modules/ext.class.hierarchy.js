@@ -77,7 +77,7 @@
 	}
 
 	function initialize() {
-		document.querySelectorAll( '#etymology-catlinks ' + selector ).forEach( ( button ) => {
+		document.querySelectorAll( '#classlinks ' + selector ).forEach( ( button ) => {
 			button.hidden = false;
 		} );
 		initializeCategory();
@@ -146,7 +146,7 @@
 			return;
 		}
 		const isCategory = button.dataset.classHierarchyType === 'category';
-		const block = button.closest( isCategory ? '#catlinks' : '#etymology-catlinks' );
+		const block = button.closest( isCategory ? '#catlinks' : '#classlinks' );
 		const panel = block && block.querySelector( '.class-hierarchy-panel' );
 		const direct = block && block.querySelector( '.class-direct-assignments' );
 		if ( !panel || ( !isCategory && !direct ) ) {

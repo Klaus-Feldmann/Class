@@ -4,6 +4,7 @@ declare( strict_types=1 );
 
 namespace MediaWiki\Extension\Class;
 
+use WeakMap;
 use Wikimedia\Parsoid\DOM\DocumentFragment;
 use Wikimedia\Parsoid\DOM\Element;
 use Wikimedia\Parsoid\Ext\DOMProcessor;
@@ -13,12 +14,33 @@ use Wikimedia\Parsoid\Utils\DOMDataUtils;
 use Wikimedia\Parsoid\Utils\WTUtils;
 
 final class ParsoidLinks extends DOMProcessor {
-	private const PROPERTY = 'mw:PageProp/EtymologyAssignment';
+	private const PROPERTY = 'mw:PageProp/ClassAssignment';
+
+	/** @var WeakMap<Element|DocumentFragment,array<string,string>>|null */
+	private static ?WeakMap $processed = null;
 
 	public function wtPostprocess(
 		ParsoidExtensionAPI $extApi, DocumentFragment|Element $root, array $options
 	): void {
-		$assignments = [];
+		$assignments = self::collectAssignments( $root, [] );
+		self::$processed ??= new WeakMap();
+		self::$processed[$root] = $assignments;
+		$extApi->getMetadata()->setExtensionData( Hooks::DATA_KEY, $assignments );
+	}
+
+	/** Optional SWS hook: only act if our main DOM pass has already run.
+	 *  Otherwise the ordinary pass will see both the stored and generated content.
+	 */
+	public static function onSWSGeneratedWikitext( ParsoidExtensionAPI $extApi, Element $root, Element $generated ): void {
+		if ( self::$processed === null || !isset( self::$processed[$root] ) ) {
+			return;
+		}
+		$assignments = self::collectAssignments( $generated, self::$processed[$root] );
+		self::$processed[$root] = $assignments;
+		$extApi->getMetadata()->setExtensionData( Hooks::DATA_KEY, $assignments );
+	}
+
+	private static function collectAssignments( DocumentFragment|Element $root, array $assignments ): array {
 		$paragraphs = [];
 		foreach ( DOMCompat::querySelectorAll( $root, 'a[rel="mw:WikiLink"][href]' ) as $link ) {
 			$href = $link->getAttribute( 'href' );
@@ -42,9 +64,9 @@ final class ParsoidLinks extends DOMProcessor {
 			$assignments[$title->getDBkey()] = $sort;
 			$marker = self::replaceElement( $link, 'meta' );
 			$marker->setAttribute( 'property', self::PROPERTY );
-			$marker->setAttribute( 'data-etymology-href', $href );
-			$marker->setAttribute( 'data-etymology-sort', $sort );
-			$marker->setAttribute( 'data-etymology-piped', $dp->stx === 'piped' ? '1' : '0' );
+			$marker->setAttribute( 'data-class-href', $href );
+			$marker->setAttribute( 'data-class-sort', $sort );
+			$marker->setAttribute( 'data-class-piped', $dp->stx === 'piped' ? '1' : '0' );
 			$paragraph = $marker->parentNode;
 			if ( $paragraph instanceof Element && $paragraph->localName === 'p' ) {
 				$paragraphs[] = $paragraph;
@@ -53,9 +75,7 @@ final class ParsoidLinks extends DOMProcessor {
 		foreach ( $paragraphs as $paragraph ) {
 			self::unwrapAssignmentParagraph( $paragraph );
 		}
-		if ( $assignments ) {
-			$extApi->getMetadata()->setExtensionData( Hooks::DATA_KEY, $assignments );
-		}
+		return $assignments;
 	}
 
 	public function htmlPreprocess( ParsoidExtensionAPI $extApi, Element $root ): void {
@@ -75,7 +95,7 @@ final class ParsoidLinks extends DOMProcessor {
 			}
 		}
 		foreach ( DOMCompat::querySelectorAll( $root, 'meta[property="' . self::PROPERTY . '"]' ) as $marker ) {
-			$href = $marker->getAttribute( 'data-etymology-href' ) ?? '';
+			$href = $marker->getAttribute( 'data-class-href' ) ?? '';
 			$target = self::linkTarget( $href );
 			if ( !Hooks::assignmentTitle( $target ) || WTUtils::findFirstEncapsulationWrapperNode( $marker ) ) {
 				continue;
@@ -89,11 +109,11 @@ final class ParsoidLinks extends DOMProcessor {
 				? $source
 				: substr( $href, 2 )
 			);
-			$piped = $marker->hasAttribute( 'data-etymology-piped' ) &&
-				$marker->getAttribute( 'data-etymology-piped' ) !== '0';
+			$piped = $marker->hasAttribute( 'data-class-piped' ) &&
+				$marker->getAttribute( 'data-class-piped' ) !== '0';
 			$dp->stx = $piped ? 'piped' : 'simple';
 			$link->appendChild( $link->ownerDocument->createTextNode(
-				$piped ? ( $marker->getAttribute( 'data-etymology-sort' ) ?? '' ) : $target
+				$piped ? ( $marker->getAttribute( 'data-class-sort' ) ?? '' ) : $target
 			) );
 		}
 	}

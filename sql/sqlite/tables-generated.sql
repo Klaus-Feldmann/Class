@@ -2,12 +2,12 @@
 -- Source: sql/tables.json
 -- Do not modify this file directly.
 -- See https://www.mediawiki.org/wiki/Manual:Schema_changes
-CREATE TABLE /*_*/etymology_assignments (
-  eta_from INTEGER UNSIGNED NOT NULL,
-  eta_to BLOB NOT NULL,
-  eta_sortkey_prefix BLOB NOT NULL,
-  eta_sortkey BLOB NOT NULL,
-  PRIMARY KEY(eta_from, eta_to)
+CREATE TABLE /*_*/class_assignments (
+  cla_from INTEGER UNSIGNED NOT NULL,
+  cla_to BLOB NOT NULL,
+  cla_sortkey_prefix BLOB NOT NULL,
+  cla_sortkey BLOB NOT NULL,
+  PRIMARY KEY(cla_from, cla_to)
 );
 
-CREATE INDEX eta_to_sortkey_from ON /*_*/etymology_assignments (eta_to, eta_sortkey, eta_from);
+CREATE INDEX cla_to_sortkey_from ON /*_*/class_assignments (cla_to, cla_sortkey, cla_from);

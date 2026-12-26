@@ -35,11 +35,11 @@ final class ApiClassMembers extends ApiBase {
 		$html = '';
 		$pages = [];
 		$targets = [ $title->getArticleID() => $title ];
-		foreach ( MemberListRenderer::groups() as $group => [ , $namespace ] ) {
+		foreach ( MemberListRenderer::groups( $namespaceId ) as $group => [ , $namespace ] ) {
 			if ( $params['group'] !== 'all' && $params['group'] !== $group ) {
 				continue;
 			}
-			$page = $members->getMembers( $title->getDBkey(), $group === 'subassignments' ? $namespaceId : $namespace,
+			$page = $members->getMembers( $title->getDBkey(), $namespace,
 				$params['group'] === 'all' ? 0 : $params['cursor'] );
 			$pages[$group] = $page;
 			foreach ( $page['titles'] as $member ) {

@@ -43,5 +43,9 @@
 	"class-count-abbr-page": "P",
 	"class-count-abbr-file": "F",
 	"class-count-empty": "empty",
-	"class-count-tooltip": "$1: $2, pages: $3, files: $4"
+	"class-count-tooltip": "$1: $2, pages: $3, files: $4",
+	"wantedclasses": "Wanted classes",
+	"unusedclasses": "Unused classes",
+	"class-wantedclasses-intro": "Classes referenced by existing pages for which no class page exists.",
+	"class-unusedclasses-intro": "Existing class pages without any members. Redirects are excluded."
 }

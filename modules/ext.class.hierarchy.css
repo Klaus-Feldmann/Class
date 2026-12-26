@@ -1,10 +1,10 @@
 /* Hierarchy blocks only; do not override native category or collapsible styles. */
-#etymology-catlinks [hidden],
+#classlinks [hidden],
 #catlinks .class-hierarchy-panel[hidden] {
 	display: none;
 }
 
-#etymology-catlinks .class-hierarchy-toggle,
+#classlinks .class-hierarchy-toggle,
 #catlinks .class-hierarchy-toggle {
 	float: none;
 	appearance: none;
@@ -16,12 +16,12 @@
 	padding: 0 0.3em;
 }
 
-#etymology-catlinks .class-hierarchy-panel,
+#classlinks .class-hierarchy-panel,
 #catlinks .class-hierarchy-panel {
 	margin-block-start: 0.25em;
 }
 
-#etymology-catlinks .class-hierarchy-list,
+#classlinks .class-hierarchy-list,
 #catlinks .class-hierarchy-list {
 	display: block;
 	list-style: disc;
@@ -29,7 +29,7 @@
 	padding-inline-start: 1.5em;
 }
 
-#etymology-catlinks .class-hierarchy-list > li,
+#classlinks .class-hierarchy-list > li,
 #catlinks .class-hierarchy-list > li {
 	display: list-item;
 	border: 0;
@@ -39,7 +39,7 @@
 }
 
 /* Mark each nesting level, without adding a guide beside the root. */
-#etymology-catlinks .class-hierarchy-list .class-hierarchy-list,
+#classlinks .class-hierarchy-list .class-hierarchy-list,
 #catlinks .class-hierarchy-list .class-hierarchy-list {
 	border-inline-start: 1px solid var( --border-color-base, currentColor );
 	margin-inline-start: 0.4em;
@@ -51,4 +51,44 @@
 #catlinks.class-category-hierarchy-open #mw-hidden-catlinks > ul:not(.class-hierarchy-list),
 #catlinks.class-category-hierarchy-open #mw-hidden-catlinks:not(.class-category-hierarchy-host) {
 	display: none;
+}
+
+/* Independent assignment navigation; no native category classes or selectors. */
+.classlinks {
+	text-align: left;
+	background-color: var( --background-color-neutral-subtle, transparent );
+	margin-top: 1em;
+	border: var( --border-width-base, 1px ) solid var( --border-color-base, currentColor );
+	padding: 5px;
+	clear: both;
+}
+
+.classlinks > .class-direct-assignments {
+	display: inline;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.classlinks > .class-direct-assignments > li {
+	display: inline-block;
+	line-height: 1.25em;
+	margin: 0.125em 0;
+	border-inline-start: var( --border-width-base, 1px ) solid var( --border-color-base, currentColor );
+	padding: 0 0.5em;
+}
+
+.classlinks > .class-direct-assignments > li:first-child {
+	border-inline-start: 0;
+	padding-inline-start: 0.25em;
+}
+
+.classlinks > .class-direct-assignments a.mw-redirect {
+	font-style: italic;
+}
+
+@media print {
+	.classlinks {
+		display: none;
+	}
 }

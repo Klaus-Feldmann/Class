@@ -1,27 +1,27 @@
 [
 	{
-		"name": "etymology_assignments",
+		"name": "class_assignments",
 		"columns": [
 			{
-				"name": "eta_from",
+				"name": "cla_from",
 				"comment": "Source page ID",
 				"type": "integer",
 				"options": { "notnull": true, "unsigned": true }
 			},
 			{
-				"name": "eta_to",
-				"comment": "Target DB key in the Einordnung namespace",
+				"name": "cla_to",
+				"comment": "Target DB key in the configured Class namespace",
 				"type": "binary",
 				"options": { "notnull": true, "length": 255 }
 			},
 			{
-				"name": "eta_sortkey_prefix",
+				"name": "cla_sortkey_prefix",
 				"comment": "Effective explicit or default sort key before collation",
 				"type": "binary",
 				"options": { "notnull": true, "length": 255 }
 			},
 			{
-				"name": "eta_sortkey",
+				"name": "cla_sortkey",
 				"comment": "Lowercase hexadecimal encoding of the binary category collation key",
 				"type": "binary",
 				"options": { "notnull": true, "length": 460 }
@@ -29,11 +29,11 @@
 		],
 		"indexes": [
 			{
-				"name": "eta_to_sortkey_from",
-				"columns": [ "eta_to", "eta_sortkey", "eta_from" ],
+				"name": "cla_to_sortkey_from",
+				"columns": [ "cla_to", "cla_sortkey", "cla_from" ],
 				"unique": false
 			}
 		],
-		"pk": [ "eta_from", "eta_to" ]
+		"pk": [ "cla_from", "cla_to" ]
 	}
 ]

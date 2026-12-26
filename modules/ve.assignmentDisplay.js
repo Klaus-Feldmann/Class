@@ -11,7 +11,7 @@
 			return;
 		}
 
-		const previous = document.querySelector( '#etymology-catlinks[data-mw-interface]' );
+		const previous = document.querySelector( '#classlinks[data-mw-interface]' );
 		if ( previous ) {
 			mw.hook( 'class.assignmentBlockBeforeReplace' ).fire( previous );
 			previous.remove();

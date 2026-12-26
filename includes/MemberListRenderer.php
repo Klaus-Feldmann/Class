@@ -14,9 +14,9 @@ final class MemberListRenderer {
 	public function __construct( private readonly IContextSource $context ) {
 	}
 
-	public static function groups(): array {
+	public static function groups( ?int $namespace = null ): array {
 		return [
-			'subassignments' => [ 'class-child-assignments', Hooks::namespaceId() ],
+			'subassignments' => [ 'class-child-assignments', $namespace ?? Hooks::namespaceId() ],
 			'pages' => [ 'class-member-pages', null ],
 			'files' => [ 'class-member-files', NS_FILE ],
 		];
@@ -75,11 +75,11 @@ final class MemberListRenderer {
 		}
 		$html = '';
 		foreach ( $groups as $letter => $items ) {
-			$html .= Html::rawElement( 'div', [ 'class' => 'mw-category-group' ],
+			$html .= Html::rawElement( 'div', [ 'class' => 'class-member-letter-group' ],
 				Html::element( 'h3', [], $letter === ' ' ? "\u{00A0}" : (string)$letter ) .
 				Html::rawElement( 'ul', [], implode( '', $items ) ) );
 		}
-		$class = 'mw-category' . ( $columns && count( $page['titles'] ) > 6 ? ' mw-category-columns' : '' );
+		$class = 'class-member-list' . ( $columns && count( $page['titles'] ) > 6 ? ' class-member-columns' : '' );
 		return Html::rawElement( 'div', [ 'class' => $class ], $html );
 	}
 

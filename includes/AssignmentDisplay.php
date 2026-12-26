@@ -15,7 +15,7 @@ use MediaWiki\Skin\Skin;
 use MediaWiki\Title\Title;
 
 final class AssignmentDisplay {
-	private const PROPERTY = 'etymology:assignment-block';
+	private const PROPERTY = 'class:assignment-block';
 	private const ASSIGNMENTS_PROPERTY = 'class:direct-assignments';
 	private const JS_CONFIG = 'wgClassAssignmentBlock';
 
@@ -91,6 +91,7 @@ final class AssignmentDisplay {
 			$links .= Html::rawElement( 'li', [], $renderer->makeLink( $title, $title->getText() ) );
 		}
 		$label = Hooks::assignmentsLabel( $output );
+		$output->addModuleStyles( 'ext.class.hierarchy.styles' );
 		$toggle = $panel = '';
 		$pageId = $output->getTitle()->getArticleID();
 		if ( $allowHierarchy && $pageId > 0 && $output->getConfig()->get( 'ClassShowHierarchy' ) &&
@@ -98,7 +99,6 @@ final class AssignmentDisplay {
 			!$output->getRequest()->getInt( 'oldid' )
 		) {
 			$output->addModules( 'ext.class.hierarchy' );
-			$output->addModuleStyles( 'ext.class.hierarchy.styles' );
 			$toggle = Html::element( 'button', [
 				'type' => 'button',
 				'class' => 'aew-collapsible-toggle mw-collapsible-toggle mw-collapsible-toggle-collapsed class-hierarchy-toggle',
@@ -118,8 +118,8 @@ final class AssignmentDisplay {
 		return Html::rawElement(
 			'div',
 			[
-				'id' => 'etymology-catlinks',
-				'class' => 'catlinks',
+				'id' => 'classlinks',
+				'class' => 'classlinks',
 				'data-mw-interface' => '',
 				'role' => 'navigation',
 				'aria-label' => $label,
